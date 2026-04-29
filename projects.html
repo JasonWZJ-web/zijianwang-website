@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Zijian Wang</title>
+    <style>
+        :root {
+            --bg-color: #0a0f18;
+            --nav-bg: rgba(15, 23, 42, 0.9);
+            --accent-color: #00d2ff;
+            --card-bg: rgba(30, 41, 59, 0.5);
+            --text-main: #ffffff;
+            --text-sec: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: var(--text-sec);
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent-color);
+            text-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 130px auto 60px;
+            padding: 0 24px;
+        }
+
+        .page-title {
+            font-size: 2.6rem;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--text-sec);
+            margin-bottom: 50px;
+            font-size: 1rem;
+        }
+
+        /* Project card */
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 40px rgba(0, 210, 255, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .project-title {
+            color: var(--accent-color);
+            margin: 0 0 6px 0;
+            font-size: 1.45rem;
+        }
+
+        .project-role {
+            margin: 0;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .project-role strong { color: var(--accent-color); }
+
+        .project-period {
+            color: var(--text-sec);
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        /* Tag chips */
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            background: rgba(0, 210, 255, 0.08);
+            border: 1px solid rgba(0, 210, 255, 0.25);
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* IMRD grid */
+        .imrd-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .imrd-item h4 {
+            color: var(--accent-color);
+            margin: 0 0 8px 0;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1.2px;
+        }
+
+        .imrd-item p {
+            color: var(--text-sec);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Highlight metrics */
+        .metric {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* Project image gallery */
+        .project-images {
+            margin-top: 28px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .project-images.cols-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .project-images.cols-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+        .img-tile {
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .img-tile:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 210, 255, 0.1);
+        }
+
+        .img-tile .img-frame {
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+
+        .img-tile .img-frame.dark {
+            background: #0a0f18;
+        }
+
+        .img-tile img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .img-tile figcaption {
+            padding: 12px 14px;
+            font-size: 0.82rem;
+            color: var(--text-sec);
+            line-height: 1.45;
+        }
+
+        .social-value {
+            margin-top: 24px;
+            padding: 16px 20px;
+            background: rgba(0, 210, 255, 0.05);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: var(--text-sec);
+        }
+
+        .social-value strong {
+            color: var(--text-main);
+            font-style: normal;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-sec);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 700px) {
+            .imrd-grid { grid-template-columns: 1fr; }
+            .container { margin-top: 110px; }
+            .page-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">About</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="container">
+        <h2 class="page-title">Engineering Projects</h2>
+        <p class="page-subtitle">Selected work across computer vision, robotics, soft robotics, and sustainable engineering</p>
+
+        <!-- Project 1 -->
+        <div class="project-card">
+            <div class="project-header">
+                <div>
+                    <h3 class="project-title">Real-Time 3D Hand-Gesture Drawing System</h3>
+                    <p class="project-role"><strong>My Role:</strong> Full-stack design — vision pipeline, gesture state machine, OpenGL rendering</p>
+                </div>
+                <div class="project-period">Computer Vision · Python</div>
+            </div>
+
+            <div class="tag-row">
+                <span class="tag">MediaPipe</span>
+                <span class="tag">OpenCV</span>
+                <span class="tag">Stereo Vision</span>
+                <span class="tag">OpenGL</span>
+                <span class="tag">Pygame</span>
+                <span class="tag">RANSAC</span>
+            </div>
+
+            <div class="imrd-grid">
+                <div class="imrd-item">
+                    <h4>Introduction</h4>
+                    <p>Mid-air gesture interaction is increasingly valuable in surgery, accessibility, and AR/VR. The goal was a real-time, marker-free system that reconstructs 3D hand-drawn trajectories using only off-the-shelf webcams.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Methods</h4>
+                    <p>MediaPipe and OpenCV extract 21 hand landmarks per frame from dual 60+ FPS streams. A hysteresis-based gesture state machine recognizes drawing intent, and stereo triangulation with RANSAC filtering reconstructs trajectories in 3D — without chessboard calibration. Output is rendered through a custom OpenGL engine with a Pygame GUI supporting undo and erase.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Results</h4>
+                    <p>Sustained <span class="metric">60 FPS</span> end-to-end with <span class="metric">&lt; 5 mm</span> positional error inside a 50 cm working volume and <span class="metric">&lt; 10 ms</span> gesture-recognition latency. Accuracy degraded only when the hand left the cameras' overlapping field of view.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Discussion</h4>
+                    <p>The work demonstrates that consumer-grade webcams are sufficient for low-latency 3D gesture tracking. Next steps include depth-camera fusion and ML-based auto-calibration to handle lighting variation and extend the capture range.</p>
+                </div>
+            </div>
+
+            <div class="project-images cols-3">
+                <figure class="img-tile">
+                    <div class="img-frame"><img src="images/image7.png" alt="MediaPipe hand landmark detection"></div>
+                    <figcaption>MediaPipe identifies 21 hand landmarks per frame in real time.</figcaption>
+                </figure>
+                <figure class="img-tile">
+                    <div class="img-frame"><img src="images/image4.jpg" alt="Dual webcam stereo rig"></div>
+                    <figcaption>Dual-webcam stereo rig — affordable hardware for 3D triangulation.</figcaption>
+                </figure>
+                <figure class="img-tile">
+                    <div class="img-frame dark"><img src="images/image3.jpg" alt="3D trajectory in OpenGL viewer"></div>
+                    <figcaption>Reconstructed 3D trajectory rendered in the OpenGL engine; Hover Mode toggles drawing on/off.</figcaption>
+                </figure>
+            </div>
+
+            <div class="social-value">
+                <strong>Social Value:</strong> Enables touch-free interaction for sterile surgical environments, accessible computing for users with limited mobility, and intuitive AR/VR input — all on hardware that costs less than a single depth sensor.
+            </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+            <div class="project-header">
+                <div>
+                    <h3 class="project-title">Autonomous Indoor Delivery Robot with Facial Recognition</h3>
+                    <p class="project-role"><strong>My Role:</strong> System integration — perception stack, electronics, navigation</p>
+                </div>
+                <div class="project-period">Robotics · Embedded Systems</div>
+            </div>
+
+            <div class="tag-row">
+                <span class="tag">Jetson Nano</span>
+                <span class="tag">OAK-D</span>
+                <span class="tag">Tiny-YOLOv3</span>
+                <span class="tag">LiDAR SLAM</span>
+                <span class="tag">VESC</span>
+                <span class="tag">OpenCV</span>
+            </div>
+
+            <div class="imrd-grid">
+                <div class="imrd-item">
+                    <h4>Introduction</h4>
+                    <p>Indoor delivery in hospitals and large offices still relies on manual labor through cluttered corridors. The project targeted hands-free, recipient-aware package delivery using affordable sensors.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Methods</h4>
+                    <p>An OAK-D depth camera runs Tiny-YOLOv3 for person detection, paired with OpenCV face recognition to verify the correct recipient. A LiDAR sensor handles SLAM-based mapping and obstacle avoidance. A Jetson Nano coordinates a VESC motor controller, servo, and sensor suite over a custom wiring harness with battery DC-DC conversion.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Results</h4>
+                    <p>The robot <span class="metric">autonomously navigated</span> indoor corridors and reliably matched packages to <span class="metric">specific recipients</span> via facial recognition. Performance dropped only in dense crowds where LiDAR returns became noisy and faces were partially occluded.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Discussion</h4>
+                    <p>The prototype proved the concept of low-cost autonomous indoor delivery. Multi-floor navigation and occlusion-robust recognition are the priorities for real-world deployment.</p>
+                </div>
+            </div>
+
+            <div class="project-images cols-2">
+                <figure class="img-tile">
+                    <div class="img-frame"><img src="images/image8.png" alt="Delivery robot prototype"></div>
+                    <figcaption>Final robot platform integrating Jetson Nano, OAK-D depth camera, LiDAR, and VESC drivetrain.</figcaption>
+                </figure>
+                <figure class="img-tile">
+                    <div class="img-frame"><img src="images/image5.png" alt="Perception stack: OpenCV + DepthAI"></div>
+                    <figcaption>Perception stack — OpenCV and DepthAI driving live person detection (95% confidence shown).</figcaption>
+                </figure>
+            </div>
+
+            <div class="social-value">
+                <strong>Social Value:</strong> Frees clinical and office staff from logistics work, reduces contact-based transmission risk in hospitals, and lowers the cost barrier for intelligent indoor automation.
+            </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+            <div class="project-header">
+                <div>
+                    <h3 class="project-title">Soft-Bodied Robot Locomotion in Granular Media</h3>
+                    <p class="project-role"><strong>My Role:</strong> Research assistant — prototyping, actuation design, experimental testing</p>
+                </div>
+                <div class="project-period">UCSD Gravish Lab · Soft Robotics</div>
+            </div>
+
+            <div class="tag-row">
+                <span class="tag">Soft Robotics</span>
+                <span class="tag">3D Printing</span>
+                <span class="tag">SLA</span>
+                <span class="tag">Polymer CNC</span>
+                <span class="tag">Vibration Actuation</span>
+                <span class="tag">Experimental Research</span>
+            </div>
+
+            <div class="imrd-grid">
+                <div class="imrd-item">
+                    <h4>Introduction</h4>
+                    <p>Robot locomotion through granular media — sand, soil, debris — is a core challenge for search-and-rescue, agriculture, and planetary exploration. This research investigated how soft-bodied robots can move efficiently through resistive terrain.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Methods</h4>
+                    <p>Designed and iterated <span class="metric">five</span> soft-bodied prototypes using 3D printing, stereolithography, and polymer CNC machining. Each integrated custom actuation and vibration modules, with control circuitry refined across iterations to improve response speed and operational stability.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Results</h4>
+                    <p>Conducted <span class="metric">50+ controlled trials</span> in granular substrates and identified the dominant design factors for resistive locomotion. Optimized prototypes achieved up to a <span class="metric">15% improvement</span> in motion efficiency over earlier iterations.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Discussion</h4>
+                    <p>Rapid prototyping meaningfully accelerates soft-robotics research in challenging terrains. The natural next step is adaptive control that tunes locomotion parameters in real time based on terrain feedback.</p>
+                </div>
+            </div>
+
+            <div class="project-images cols-2">
+                <figure class="img-tile">
+                    <div class="img-frame"><img src="images/image1.png" alt="Soft robot locomotion sequence diagram"></div>
+                    <figcaption>Locomotion comparison — passive (left) vs. actuated (right) soft body advancing through granular substrate.</figcaption>
+                </figure>
+                <figure class="img-tile">
+                    <div class="img-frame"><img src="images/image6.png" alt="Soft robot prototype with embedded wiring"></div>
+                    <figcaption>Soft-bodied prototype with embedded actuation wiring, ready for granular trials.</figcaption>
+                </figure>
+            </div>
+
+            <div class="social-value">
+                <strong>Social Value:</strong> Advances search-and-rescue robotics for disaster zones and informs the design of resilient exploration platforms for environments where rigid robots fail.
+            </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card">
+            <div class="project-header">
+                <div>
+                    <h3 class="project-title">Benchtop Filtration Test System for OceanWell</h3>
+                    <p class="project-role"><strong>My Role:</strong> Mechanical design lead — flow loop, sensor integration, fabrication</p>
+                </div>
+                <div class="project-period">Sustainable Engineering · Industry Partner</div>
+            </div>
+
+            <div class="tag-row">
+                <span class="tag">Mechanical Design</span>
+                <span class="tag">CAD</span>
+                <span class="tag">Sensor Integration</span>
+                <span class="tag">Fluid Systems</span>
+                <span class="tag">Sustainability</span>
+            </div>
+
+            <div class="imrd-grid">
+                <div class="imrd-item">
+                    <h4>Introduction</h4>
+                    <p>Reverse-osmosis desalination harms marine ecosystems by trapping microorganisms and stripping nutrients from intake water. Working with OceanWell, the project delivered a benchtop platform for evaluating prefilter combinations that protect marine life while preserving purification efficiency.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Methods</h4>
+                    <p>Built a recirculating loop using a modified beverage dispenser as the mixing source tank, three-stage PVC filter holders with custom rubber gaskets, and a Blue Robotics T500 thruster for suction. Turbidity sensors, pressure gauges, and a flowmeter capture per-stage performance. The system is benchtop-sized and supports filter swaps without major disassembly.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Results</h4>
+                    <p>Demonstrated turbidity reduction from <span class="metric">18.4 → 15.6 NTU</span> across three stages, total pressure drop <span class="metric">&lt; 13.8 kPa</span> (2 psi), and flow velocity held under the <span class="metric">0.1524 m/s</span> requirement protecting marine organisms.</p>
+                </div>
+                <div class="imrd-item">
+                    <h4>Discussion</h4>
+                    <p>The prototype validated a low-cost, modular platform for sustainable desalination R&amp;D. Roadmap items include automated turbidity control, differential-pressure manometers, and 12+ hour durability runs.</p>
+                </div>
+            </div>
+
+            <div class="project-images cols-2">
+                <figure class="img-tile">
+                    <div class="img-frame"><img src="images/image2.png" alt="Filtration system architecture diagram"></div>
+                    <figcaption>System architecture — water inlet → three-stage membrane filtration → suction pump, with pressure gauges and sampling ports between stages.</figcaption>
+                </figure>
+                <figure class="img-tile">
+                    <div class="img-frame"><img src="images/image9.png" alt="Benchtop filtration test rig"></div>
+                    <figcaption>Benchtop test rig — three-stage PVC filter loop instrumented with turbidity sensors, pressure gauges, and a Blue Robotics T500 thruster.</figcaption>
+                </figure>
+            </div>
+
+            <div class="social-value">
+                <strong>Social Value:</strong> Helps make large-scale desalination compatible with marine ecosystems — supporting access to fresh water in coastal communities without sacrificing ocean biodiversity.
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Zijian Wang &middot; Built with care.
+    </footer>
+</body>
+</html>

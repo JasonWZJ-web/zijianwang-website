@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zijian Wang | AI &amp; Mechanical Engineering Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0a0f18;
+            --nav-bg: rgba(15, 23, 42, 0.9);
+            --accent-color: #00d2ff;
+            --card-bg: rgba(30, 41, 59, 0.5);
+            --text-main: #ffffff;
+            --text-sec: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: var(--text-sec);
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent-color);
+            text-shadow: 0 0 10px var(--accent-color);
+        }
+
+        /* Hero section */
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 100px 8% 60px;
+            gap: 80px;
+        }
+
+        .profile-side {
+            flex: 0 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-side img {
+            width: 320px;
+            height: 320px;
+            border-radius: 24px;
+            object-fit: cover;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 210, 255, 0.1);
+            transition: transform 0.5s ease;
+        }
+
+        .profile-side img:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .intro-side {
+            flex: 1;
+            max-width: 620px;
+        }
+
+        .intro-side .greeting {
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .intro-side h1 {
+            font-size: 3.5rem;
+            margin: 0 0 12px 0;
+            background: linear-gradient(to right, #ffffff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .intro-side .tagline {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin: 0 0 6px 0;
+            font-weight: 300;
+        }
+
+        .intro-side .tagline strong {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .intro-side .sub-tagline {
+            font-size: 0.9rem;
+            color: var(--text-sec);
+            margin: 0 0 22px 0;
+        }
+
+        .intro-side p {
+            font-size: 1rem;
+            color: var(--text-sec);
+            margin: 0;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--accent-color);
+        }
+
+        .cta-button.secondary {
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-main);
+            color: var(--text-main);
+            box-shadow: none;
+        }
+
+        /* Section base */
+        .section {
+            padding: 80px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-sec);
+            margin-bottom: 50px;
+            font-size: 1rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 26px 24px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.08);
+        }
+
+        .skill-card h3 {
+            color: var(--accent-color);
+            margin: 0 0 14px 0;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .skill-card .blurb {
+            margin: 0 0 14px 0;
+            color: var(--text-sec);
+            font-size: 0.92rem;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .chip {
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            background: rgba(0, 210, 255, 0.08);
+            border: 1px solid rgba(0, 210, 255, 0.25);
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Education timeline */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .edu-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 12px;
+            padding: 28px;
+            transition: 0.3s;
+        }
+
+        .edu-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.08);
+        }
+
+        .edu-card .school {
+            color: var(--accent-color);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+        }
+
+        .edu-card .degree {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin: 0 0 6px 0;
+        }
+
+        .edu-card .meta {
+            color: var(--text-sec);
+            font-size: 0.85rem;
+            margin: 0 0 14px 0;
+        }
+
+        .edu-card .courses {
+            color: var(--text-sec);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .edu-card .courses strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-sec);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 120px;
+                gap: 40px;
+            }
+            .profile-side img { width: 220px; height: 220px; }
+            .intro-side h1 { font-size: 2.5rem; }
+            .button-row { justify-content: center; }
+            .section { padding: 60px 6%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="active">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <section class="hero-container">
+        <div class="profile-side">
+            <img src="zijian.jpeg" alt="Zijian Wang">
+        </div>
+
+        <div class="intro-side">
+            <div class="greeting">Hello, I'm</div>
+            <h1>Zijian Wang</h1>
+            <p class="tagline">
+                <strong>AI Engineering &mdash; Mechanical Engineering</strong> MS @ Carnegie Mellon
+            </p>
+            <p class="sub-tagline">Previously BS Mechanical Engineering, Robotics &amp; Controls @ UC San Diego</p>
+            <p>
+                I build at the intersection of physical systems and intelligent algorithms &mdash;
+                turning clean theory into engineering that makes a measurable difference.
+            </p>
+
+            <div class="button-row">
+                <a href="projects.html" class="cta-button">View My Projects</a>
+                <a href="resume.html" class="cta-button secondary">View Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Skills &amp; Toolbox</h2>
+        <p class="section-subtitle">A snapshot of the tools I reach for across hardware, software, and ML</p>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Engineering Tools</h3>
+                <p class="blurb">CAD, simulation, and energy modeling for mechanical and thermal systems.</p>
+                <div class="chip-row">
+                    <span class="chip">SolidWorks</span>
+                    <span class="chip">AutoCAD</span>
+                    <span class="chip">Ansys</span>
+                    <span class="chip">eQuest</span>
+                    <span class="chip">MATLAB</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Programming &amp; ML</h3>
+                <p class="blurb">From data pipelines to deep-learning models for vision and control.</p>
+                <div class="chip-row">
+                    <span class="chip">Python</span>
+                    <span class="chip">OpenCV</span>
+                    <span class="chip">NumPy</span>
+                    <span class="chip">Pandas</span>
+                    <span class="chip">PySpark</span>
+                    <span class="chip">PyTorch</span>
+                    <span class="chip">TensorFlow</span>
+                    <span class="chip">Simulink</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Robotics &amp; Prototyping</h3>
+                <p class="blurb">From simulation in MuJoCo to fabricating physical prototypes overnight.</p>
+                <div class="chip-row">
+                    <span class="chip">ROS</span>
+                    <span class="chip">MuJoCo</span>
+                    <span class="chip">Arduino</span>
+                    <span class="chip">Raspberry Pi</span>
+                    <span class="chip">Jetson Nano</span>
+                    <span class="chip">3D Printing</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Data Systems</h3>
+                <p class="blurb">Storing and moving data for analysis-heavy and graph-shaped problems.</p>
+                <div class="chip-row">
+                    <span class="chip">SQL</span>
+                    <span class="chip">Neo4j</span>
+                    <span class="chip">Kafka</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Education</h2>
+        <p class="section-subtitle">Where the foundations come from</p>
+
+        <div class="edu-grid">
+            <div class="edu-card">
+                <p class="school">Carnegie Mellon University</p>
+                <p class="degree">MS in Artificial Intelligence Engineering &mdash; Mechanical Engineering</p>
+                <p class="meta">Pittsburgh, PA &middot; Expected December 2026</p>
+                <p class="courses">
+                    <strong>Selected coursework:</strong> Computer Vision for Engineers &middot;
+                    Machine Learning &amp; AI for Engineers &middot; Intro to Robot Learning
+                </p>
+            </div>
+
+            <div class="edu-card">
+                <p class="school">University of California, San Diego</p>
+                <p class="degree">BS in Mechanical Engineering &mdash; Robotics &amp; Controls Specialization</p>
+                <p class="meta">San Diego, CA &middot; March 2025</p>
+                <p class="courses">
+                    Research at the Gravish Lab on soft-robot locomotion in granular media,
+                    plus capstone work on autonomous vehicles and computer vision.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Zijian Wang &middot; Built with care.
+    </footer>
+
+</body>
+</html>

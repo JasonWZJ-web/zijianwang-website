@@ -1,0 +1,22 @@
+# Working drafts and old versions
+Project Descrption.docx
+website.html
+Zijian_Wang_RESUME_0126.pdf
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Vercel
+.vercel/
+
+# Node (if you add deps later)
+node_modules/
+npm-debug.log
+yarn-error.log

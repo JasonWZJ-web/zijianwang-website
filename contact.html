@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Zijian Wang</title>
+    <style>
+        :root {
+            --bg-color: #0a0f18;
+            --nav-bg: rgba(15, 23, 42, 0.9);
+            --accent-color: #00d2ff;
+            --card-bg: rgba(30, 41, 59, 0.5);
+            --text-main: #ffffff;
+            --text-sec: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 100px 20px 40px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: var(--text-sec);
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent-color);
+            text-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px 45px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 540px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .contact-card h2 {
+            font-size: 2rem;
+            margin: 0 0 12px 0;
+            background: linear-gradient(to right, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .intro {
+            color: var(--text-sec);
+            margin: 0 0 32px 0;
+            font-size: 1rem;
+        }
+
+        .contact-info {
+            font-size: 1.1rem;
+            margin: 14px 0;
+            color: var(--text-sec);
+        }
+
+        .contact-info .label {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .contact-info a {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: 0.3s;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+            padding-bottom: 1px;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+        }
+
+        .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 28px 0 24px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            border: 1px solid var(--accent-color);
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+    <div class="contact-card">
+        <h2>Get in Touch</h2>
+        <p class="intro">If you have an opportunity or would like to collaborate, feel free to reach out anytime.</p>
+
+        <div class="contact-info">
+            <span class="label">Email:</span>
+            <a href="mailto:zijianw@andrew.cmu.edu">zijianw@andrew.cmu.edu</a>
+        </div>
+
+        <div class="contact-info">
+            <span class="label">Location:</span>
+            [Pittsburgh, United States]
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="social-links">
+            <a class="social-link" href="https://www.linkedin.com/in/zijianwang2025" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="social-link" href="https://github.com/JasonWZJ-web" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </div>
+</body>
+</html>
